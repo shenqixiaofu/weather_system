@@ -10,7 +10,7 @@
 <div class="container main-content">
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">首页</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('weather.index') }}">首页</a></li>
             <li class="breadcrumb-item active" aria-current="page">个人主页</li>
         </ol>
     </nav>
@@ -50,7 +50,7 @@
                     未设置邮箱
                     {% endif %}
                 </p>
-                <a href="{{ url_for('profile_settings') }}" class="btn btn-primary mt-2">
+                <a href="{{ url_for('profile.profile_settings') }}" class="btn btn-primary mt-2">
                     <i class="fas fa-cog me-1"></i> 编辑资料
                 </a>
             </div>
@@ -132,7 +132,7 @@
                         </label>
                     </div>
                     <div class="text-center mt-3">
-                        <a href="{{ url_for('profile_settings') }}" class="btn btn-outline-secondary">
+                        <a href="{{ url_for('profile.profile_settings') }}" class="btn btn-outline-secondary">
                             <i class="fas fa-cog me-1"></i>更多设置
                         </a>
                     </div>
@@ -155,14 +155,14 @@
                                 筛选
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="activityFilterDropdown">
-                                <li><a class="dropdown-item" href="{{ url_for('profile') }}">全部活动</a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('profile.profile') }}">全部活动</a></li>
                                 <li><a class="dropdown-item"
-                                       href="{{ url_for('profile', activity_type='view') }}">仅查询记录</a></li>
-                                <li><a class="dropdown-item" href="{{ url_for('profile', activity_type='search') }}">仅搜索记录</a>
+                                       href="{{ url_for('profile.profile', activity_type='view') }}">仅查询记录</a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('profile.profile', activity_type='search') }}">仅搜索记录</a>
                                 </li>
-                                <li><a class="dropdown-item" href="{{ url_for('profile', activity_type='feedback') }}">仅反馈记录</a>
+                                <li><a class="dropdown-item" href="{{ url_for('profile.profile', activity_type='feedback') }}">仅反馈记录</a>
                                 </li>
-                                <li><a class="dropdown-item" href="{{ url_for('profile', activity_type='favorite') }}">仅收藏记录</a>
+                                <li><a class="dropdown-item" href="{{ url_for('profile.profile', activity_type='favorite') }}">仅收藏记录</a>
                                 </li>
                             </ul>
                         </div>
@@ -175,7 +175,7 @@
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="clearActivitiesDropdown">
                                 <li>
-                                    <form action="{{ url_for('clear_activities') }}#activities-container" method="post"
+                                    <form action="{{ url_for('profile.clear_activities') }}#activities-container" method="post"
                                           class="clear-activity-form">
                                         <input type="hidden" name="activity_type" value="all">
                                         <button type="submit" class="dropdown-item text-danger">清空所有活动</button>
@@ -185,28 +185,28 @@
                                     <hr class="dropdown-divider">
                                 </li>
                                 <li>
-                                    <form action="{{ url_for('clear_activities') }}" method="post"
+                                    <form action="{{ url_for('profile.clear_activities') }}" method="post"
                                           class="clear-activity-form">
                                         <input type="hidden" name="activity_type" value="view">
                                         <button type="submit" class="dropdown-item">清空查询记录</button>
                                     </form>
                                 </li>
                                 <li>
-                                    <form action="{{ url_for('clear_activities') }}" method="post"
+                                    <form action="{{ url_for('profile.clear_activities') }}" method="post"
                                           class="clear-activity-form">
                                         <input type="hidden" name="activity_type" value="search">
                                         <button type="submit" class="dropdown-item">清空搜索记录</button>
                                     </form>
                                 </li>
                                 <li>
-                                    <form action="{{ url_for('clear_activities') }}" method="post"
+                                    <form action="{{ url_for('profile.clear_activities') }}" method="post"
                                           class="clear-activity-form">
                                         <input type="hidden" name="activity_type" value="feedback">
                                         <button type="submit" class="dropdown-item">清空反馈记录</button>
                                     </form>
                                 </li>
                                 <li>
-                                    <form action="{{ url_for('clear_activities') }}" method="post"
+                                    <form action="{{ url_for('profile.clear_activities') }}" method="post"
                                           class="clear-activity-form">
                                         <input type="hidden" name="activity_type" value="favorite">
                                         <button type="submit" class="dropdown-item">清空收藏记录</button>
@@ -215,7 +215,7 @@
                             </ul>
                         </div>
 
-                        <a href="{{ url_for('profile') }}?show_all_activities=true"
+                        <a href="{{ url_for('profile.profile') }}?show_all_activities=true"
                            class="btn btn-sm btn-outline-primary">查看全部</a>
                     </div>
                 </div>
@@ -236,7 +236,7 @@
                 <div class="empty-state">
                     <i class="fas fa-history"></i>
                     <p>暂无活动记录</p>
-                    <a href="{{ url_for('index') }}" class="btn btn-primary">
+                    <a href="{{ url_for('weather.index') }}" class="btn btn-primary">
                         <i class="fas fa-search me-1"></i> 开始浏览
                     </a>
                 </div>
@@ -267,7 +267,7 @@
                             <p>收藏于 {{ location.added_on.strftime('%Y-%m-%d') }}</p>
                         </div>
                         <form method="POST"
-                              action="{{ url_for('remove_favorite', city_name=location.name) }}#locations-section"
+                              action="{{ url_for('profile.remove_favorite', city_name=location.name) }}#locations-section"
                               style="display: inline;">
                             <button type="submit" class="btn btn-link text-secondary" title="删除收藏">
                                 <i class="fas fa-times"></i>
@@ -299,7 +299,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="addLocationForm" method="POST" action="{{ url_for('add_favorite', city_name='') }}">
+                <form id="addLocationForm" method="POST" action="{{ url_for('profile.add_favorite', city_name='') }}">
                     <div class="mb-3">
                         <label for="cityName" class="form-label">城市名称</label>
                         <input type="text" class="form-control" id="cityName" name="cityName" required>

@@ -331,7 +331,7 @@
         // 排序按钮点击事件
         $('#sort-button').click(function() {
             const newSortOrder = "{{ sort_order }}" === 'asc' ? 'desc' : 'asc';
-            window.location.href = `{{ url_for('admin_prediction_models') }}?page=1&sort_order=${newSortOrder}&search=${encodeURIComponent("{{ search }}")}`;
+            window.location.href = `{{ url_for('admin.admin_prediction_models') }}?page=1&sort_order=${newSortOrder}&search=${encodeURIComponent("{{ search }}")}`;
         });
 
         // 更新分页
@@ -353,7 +353,7 @@
         if (currentPage > 1) {
             $prevLink.click(function(e) {
                 e.preventDefault();
-                window.location.href = `{{ url_for('admin_prediction_models') }}?page=${currentPage - 1}&sort_order={{ sort_order }}&search=${encodeURIComponent(search)}`;
+                window.location.href = `{{ url_for('admin.admin_prediction_models') }}?page=${currentPage - 1}&sort_order={{ sort_order }}&search=${encodeURIComponent(search)}`;
             });
         }
         $prevLi.append($prevLink);
@@ -372,7 +372,7 @@
             const $firstLink = $('<a>').addClass('page-link').text('1').attr('href', '#');
             $firstLink.click(function(e) {
                 e.preventDefault();
-                window.location.href = `{{ url_for('admin_prediction_models') }}?page=1&sort_order={{ sort_order }}&search=${encodeURIComponent(search)}`;
+                window.location.href = `{{ url_for('admin.admin_prediction_models') }}?page=1&sort_order={{ sort_order }}&search=${encodeURIComponent(search)}`;
             });
             $firstLi.append($firstLink);
             $pagination.append($firstLi);
@@ -393,7 +393,7 @@
             if (i !== currentPage) {
                 $pageLink.click(function(e) {
                     e.preventDefault();
-                    window.location.href = `{{ url_for('admin_prediction_models') }}?page=${i}&sort_order={{ sort_order }}&search=${encodeURIComponent(search)}`;
+                    window.location.href = `{{ url_for('admin.admin_prediction_models') }}?page=${i}&sort_order={{ sort_order }}&search=${encodeURIComponent(search)}`;
                 });
             }
             $pageLi.append($pageLink);
@@ -414,7 +414,7 @@
             const $lastLink = $('<a>').addClass('page-link').text(totalPages).attr('href', '#');
             $lastLink.click(function(e) {
                 e.preventDefault();
-                window.location.href = `{{ url_for('admin_prediction_models') }}?page=${totalPages}&sort_order={{ sort_order }}&search=${encodeURIComponent(search)}`;
+                window.location.href = `{{ url_for('admin.admin_prediction_models') }}?page=${totalPages}&sort_order={{ sort_order }}&search=${encodeURIComponent(search)}`;
             });
             $lastLi.append($lastLink);
             $pagination.append($lastLi);
@@ -426,7 +426,7 @@
         if (currentPage < totalPages) {
             $nextLink.click(function(e) {
                 e.preventDefault();
-                window.location.href = `{{ url_for('admin_prediction_models') }}?page=${currentPage + 1}&sort_order={{ sort_order }}&search=${encodeURIComponent(search)}`;
+                window.location.href = `{{ url_for('admin.admin_prediction_models') }}?page=${currentPage + 1}&sort_order={{ sort_order }}&search=${encodeURIComponent(search)}`;
             });
         }
         $nextLi.append($nextLink);
@@ -453,7 +453,7 @@
 </div>
 <div class="row mb-3 justify-content-center">
     <div class="col-md-4">
-        <form id="search-form" method="GET" action="{{ url_for('admin_prediction_models') }}">
+        <form id="search-form" method="GET" action="{{ url_for('admin.admin_prediction_models') }}">
             <div class="input-group">
                 <input type="text"
                        class="form-control"
@@ -506,14 +506,14 @@
                 </td>
                 <td class="col-3 text-center">
                     {% if model_file in existing_models %}
-                    <a href="{{ url_for('admin_retrain_model', city=city) }}" class="btn btn-sm btn-primary">
+                    <a href="{{ url_for('admin_ops.admin_retrain_model', city=city) }}" class="btn btn-sm btn-primary">
                         重新训练
                     </a>
                     <button class="btn btn-sm btn-info predict-btn" data-city="{{ city }}">
                         查看预测
                     </button>
                     {% else %}
-                    <a href="{{ url_for('admin_retrain_model', city=city) }}" class="btn btn-sm btn-success">
+                    <a href="{{ url_for('admin_ops.admin_retrain_model', city=city) }}" class="btn btn-sm btn-success">
                         开始训练
                     </a>
                     {% endif %}

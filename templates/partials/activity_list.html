@@ -15,7 +15,7 @@
     <div class="activity-meta">
         <span class="activity-time" title="{{ activity.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}">{{ activity.timestamp.strftime('%m-%d %H:%M') }}</span>
         <div class="activity-actions">
-            <a href="{{ url_for('delete_activity', activity_id=activity.id) }}"
+            <a href="{{ url_for('profile.delete_activity', activity_id=activity.id) }}"
                onclick="return confirm('确定要删除这条活动记录吗?')"
                class="btn btn-sm text-danger">
                 <i class="fas fa-trash-alt"></i>

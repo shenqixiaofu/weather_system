@@ -33,7 +33,7 @@
                     <span id="error-text"></span>
                 </div>
             </div>
-            <form class="neon-form" method="POST" action="{{ url_for('register') }}" id="registerForm">
+            <form class="neon-form" method="POST" action="{{ url_for('auth.register') }}" id="registerForm">
                 <div class="input-group floating-label">
                     <input type="text" id="username" name="username" required pattern="[A-Za-z0-9]{4,20}" title="4-20位字母数字组合" autocomplete="username" placeholder=" ">
                     <label for="username"><i class="fas fa-user-astronaut"></i> 用户名</label>
@@ -52,7 +52,7 @@
                 <button type="submit" class="quantum-btn">激活账户</button>
             </form>
             <div class="auth-footer">
-                <a href="{{ url_for('login') }}" class="portal-link"><i class="fas fa-black-hole"></i> 已有账户？点我登录</a>
+                <a href="{{ url_for('auth.login') }}" class="portal-link"><i class="fas fa-black-hole"></i> 已有账户？点我登录</a>
                 <a href="#" class="portal-link" onclick="showComingSoon()"><i class="fas fa-broadcast-tower"></i> 注册帮助</a>
             </div>
         </div>

@@ -6,7 +6,7 @@
 <!-- Page Heading -->
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800" style="font-size: 2rem;">仪表盘</h1>
-    <a href="{{ url_for('admin_generate_report') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+    <a href="{{ url_for('admin_ops.admin_generate_report') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
         <i class="fas fa-download fa-sm text-white-50"></i> 生成报告
     </a>
 </div>
@@ -168,25 +168,25 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-3 mb-3">
-                        <a href="{{ url_for('admin_weather_data') }}" class="btn btn-primary btn-block" style="font-size: 1.1rem;">
+                        <a href="{{ url_for('admin.admin_weather_data') }}" class="btn btn-primary btn-block" style="font-size: 1.1rem;">
                             <i class="fas fa-database me-2"></i> 查看天气数据
                         </a><br>
                         <small class="text-muted" style="font-size: 1rem;">浏览和管理已收集的天气数据。</small>
                     </div>
                     <div class="col-md-3 mb-3">
-                        <a href="{{ url_for('admin_prediction_models') }}" class="btn btn-success btn-block" style="font-size: 1.1rem;">
+                        <a href="{{ url_for('admin.admin_prediction_models') }}" class="btn btn-success btn-block" style="font-size: 1.1rem;">
                             <i class="fas fa-chart-line me-2"></i> 管理预测模型
                         </a><br>
                          <small class="text-muted" style="font-size: 1rem;">训练、部署和评估天气预测模型。</small>
                     </div>
                     <div class="col-md-3 mb-3">
-                        <a href="{{ url_for('admin_cities') }}" class="btn btn-info btn-block" style="font-size: 1.1rem;">
+                        <a href="{{ url_for('admin.admin_cities') }}" class="btn btn-info btn-block" style="font-size: 1.1rem;">
                             <i class="fas fa-city me-2"></i> 城市管理
                         </a><br>
                          <small class="text-muted" style="font-size: 1rem;">添加、删除和修改城市数据。</small>
                     </div>
                     <div class="col-md-3 mb-3">
-                        <a href="{{ url_for('admin_system') }}#status" class="btn btn-warning btn-block" style="font-size: 1.1rem;">
+                        <a href="{{ url_for('admin_ops.admin_system') }}#status" class="btn btn-warning btn-block" style="font-size: 1.1rem;">
                             <i class="fas fa-server me-2"></i> 查看系统状态
                         </a><br>
                          <small class="text-muted" style="font-size: 1rem;">监控系统资源使用情况和日志。</small>

@@ -220,7 +220,7 @@
                 <div class="card-body p-4">
                     <!-- 备份部分 -->
                     <h5 class="mb-4"><i class="fas fa-save me-2"></i>数据备份</h5>
-                    <form method="POST" action="{{ url_for('backup_database') }}" id="backup-form" class="mb-4">
+                    <form method="POST" action="{{ url_for('admin_ops.backup_database') }}" id="backup-form" class="mb-4">
                         {{ backup_form.hidden_tag() }}
                         <input type="hidden" name="form_type" value="backup">
                         <div class="mb-3">
@@ -239,7 +239,7 @@
 
                     <!-- 恢复部分 -->
                     <h5 class="mb-4"><i class="fas fa-undo me-2"></i>数据恢复</h5>
-                    <form method="POST" action="{{ url_for('restore_database', filename='') }}" id="restore-form" class="mb-4">
+                    <form method="POST" action="{{ url_for('admin_ops.restore_database', filename='') }}" id="restore-form" class="mb-4">
                         {{ backup_form.hidden_tag() }}
                         <input type="hidden" name="confirm_restore" id="confirm_restore" value="false">
                         <div class="mb-3">
@@ -344,11 +344,11 @@
                             </table>
                             <!-- 操作按钮 居中 -->
                             <div class="d-flex justify-content-center gap-3 mt-4">
-                                <a href="{{ url_for('admin_clear_cache') }}" class="btn btn-warning btn-sm"
+                                <a href="{{ url_for('admin_ops.admin_clear_cache') }}" class="btn btn-warning btn-sm"
                                    onclick="return confirm('确定要清除缓存数据吗？')">
                                     <i class="fas fa-trash me-1"></i>清除缓存
                                 </a>
-                                <a href="{{ url_for('admin_update_provinces') }}" class="btn btn-info btn-sm">
+                                <a href="{{ url_for('admin_ops.admin_update_provinces') }}" class="btn btn-info btn-sm">
                                     <i class="fas fa-sync me-1"></i>更新省份数据
                                 </a>
                             </div>
@@ -433,7 +433,7 @@
                 console.log('用户确认恢复操作');
                 document.getElementById('confirm_restore').value = 'true';
                 const form = document.getElementById('restore-form');
-                const restoreUrl = "{{ url_for('restore_database', filename='') }}".replace('/admin/restore_database/', '/admin/restore_database/' + backupFile);
+                const restoreUrl = "{{ url_for('admin_ops.restore_database', filename='') }}".replace('/admin/restore_database/', '/admin/restore_database/' + backupFile);
                 console.log('恢复URL:', restoreUrl);
                 form.action = restoreUrl;
                 
@@ -542,7 +542,7 @@
                 // 如果备份成功，更新备份文件列表
                 if (data.type === 'success') {
                     // 重新加载备份文件列表
-                    fetch('{{ url_for("admin_list_backups") }}')
+                    fetch('{{ url_for("admin_ops.admin_list_backups") }}')
                         .then(response => {
                             if (!response.ok) {
                                 throw new Error('Network response was not ok');

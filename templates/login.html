@@ -27,7 +27,7 @@
                     {% endif %}
                 {% endwith %}
             </div>
-            <form method="POST" action="{{ url_for('login') }}" class="neon-form">
+            <form method="POST" action="{{ url_for('auth.login') }}" class="neon-form">
                 <div class="input-group floating-label">
                     <input type="text" id="username" name="username" required value="{{ request.form.username }}" autocomplete="username" placeholder=" ">
                     <label for="username"><i class="fas fa-user-astronaut"></i> 用户名</label>
@@ -41,7 +41,7 @@
                 <button type="submit" class="quantum-btn">进入观测站</button>
             </form>
             <div class="auth-footer">
-                <a href="{{ url_for('register') }}" class="portal-link">创建新账号</a>
+                <a href="{{ url_for('auth.register') }}" class="portal-link">创建新账号</a>
                 |
                 <a href="#" class="portal-link" onclick="showComingSoon()">忘记密码？</a>
             </div>

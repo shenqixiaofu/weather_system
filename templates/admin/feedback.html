@@ -40,7 +40,7 @@
                     <td>{{ feedback.contact or '无' }}</td>
                     <td>{{ feedback.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
                     <td>
-                        <form method="post" action="{{ url_for('delete_feedback', feedback_id=feedback.id) }}">
+                        <form method="post" action="{{ url_for('admin.delete_feedback', feedback_id=feedback.id) }}">
                             <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('确定要删除此反馈吗？')">删除</button>
                         </form>
                     </td>

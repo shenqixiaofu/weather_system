@@ -14,8 +14,8 @@
         <div class="col-12">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">首页</a></li>
-                    <li class="breadcrumb-item"><a href="{{ url_for('profile') }}">个人主页</a></li>
+                    <li class="breadcrumb-item"><a href="{{ url_for('weather.index') }}">首页</a></li>
+                    <li class="breadcrumb-item"><a href="{{ url_for('profile.profile') }}">个人主页</a></li>
                     <li class="breadcrumb-item active" aria-current="page">账号设置</li>
                 </ol>
                 {% if not current_user.is_admin %}
@@ -49,11 +49,11 @@
                 <hr>
                 <!-- 仅当用户是管理员时显示 -->
                 {% if current_user.is_admin %}
-                <a href="{{ url_for('admin_dashboard') }}" class="settings-nav-link">
+                <a href="{{ url_for('admin.admin_dashboard') }}" class="settings-nav-link">
                     <i class="fas fa-tachometer-alt"></i> 管理员面板
                 </a>
                 {% endif %}
-                <a href="{{ url_for('profile') }}" class="settings-nav-link">
+                <a href="{{ url_for('profile.profile') }}" class="settings-nav-link">
                     <i class="fas fa-arrow-left"></i> 返回个人主页
                 </a>
             </div>
@@ -65,7 +65,7 @@
                 <div class="settings-card-header">
                     <h5><i class="fas fa-user text-primary me-2"></i>个人资料</h5>
                 </div>
-                <form id="profile-form" action="{{ url_for('profile_settings') }}" method="POST" enctype="multipart/form-data">
+                <form id="profile-form" action="{{ url_for('profile.profile_settings') }}" method="POST" enctype="multipart/form-data">
                     <div class="row align-items-center mb-4">
                         <div class="col-md-3 text-center">
                             <div class="picture-upload-container">
@@ -295,7 +295,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="password-form" action="{{ url_for('change_password') }}" method="POST">
+                <form id="password-form" action="{{ url_for('profile.change_password') }}" method="POST">
                     <div class="mb-3">
                         <label for="currentPassword" class="form-label">当前密码</label>
                         <input type="password" class="form-control" id="currentPassword" name="currentPassword" required>
@@ -389,7 +389,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="upgrade-admin-form" action="{{ url_for('upgrade_to_admin') }}" method="post">
+                <form id="upgrade-admin-form" action="{{ url_for('admin.upgrade_to_admin') }}" method="post">
                     <div class="mb-3">
                         <label for="invite_code" class="form-label">请输入邀请码：</label>
                         <input type="text" class="form-control" id="invite_code" name="invite_code" required>

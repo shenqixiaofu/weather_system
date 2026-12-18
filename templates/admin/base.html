@@ -7,8 +7,8 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <!-- 添加 favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ url_for('favicon') }}?v={{ now().timestamp() }}">
-    <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('favicon') }}?v={{ now().timestamp() }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('auth.favicon') }}?v={{ now().timestamp() }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('auth.favicon') }}?v={{ now().timestamp() }}">
     <title>{% block title %}天气系统管理后台{% endblock %}</title>
     <link href="{{ url_for('static', filename='fontawesome-6.4.0/css/all.css') }}" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/fonts.googleapis.com_css_family=Nunito.css') }}" rel="stylesheet">
@@ -124,7 +124,7 @@
 
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar" style="position: fixed; height: 100%; width: 12rem; background-color: #1e3a8a !important;">
 
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ url_for('admin_dashboard') }}">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ url_for('admin.admin_dashboard') }}">
                 <div class="sidebar-brand-icon">
                     <i class="fas fa-cloud-sun-rain"></i>
                 </div>
@@ -132,8 +132,8 @@
             </a>
 
             <hr class="sidebar-divider my-0">
-            <li class="nav-item {% if request.endpoint == 'admin_dashboard' %}active{% endif %}">
-                <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+            <li class="nav-item {% if request.endpoint == 'admin.admin_dashboard' %}active{% endif %}">
+                <a class="nav-link" href="{{ url_for('admin.admin_dashboard') }}">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>仪表盘</span>
                 </a>
@@ -142,20 +142,20 @@
             <div class="sidebar-heading">
                 数据管理
             </div>
-            <li class="nav-item {% if request.endpoint == 'admin_weather_data' %}active{% endif %}">
-                <a class="nav-link" href="{{ url_for('admin_weather_data') }}">
+            <li class="nav-item {% if request.endpoint == 'admin.admin_weather_data' %}active{% endif %}">
+                <a class="nav-link" href="{{ url_for('admin.admin_weather_data') }}">
                     <i class="fas fa-fw fa-cloud"></i>
                     <span>天气数据</span>
                 </a>
             </li>
-            <li class="nav-item {% if request.endpoint == 'admin_cities' %}active{% endif %}">
-                <a class="nav-link" href="{{ url_for('admin_cities') }}">
+            <li class="nav-item {% if request.endpoint == 'admin.admin_cities' %}active{% endif %}">
+                <a class="nav-link" href="{{ url_for('admin.admin_cities') }}">
                     <i class="fas fa-fw fa-city"></i>
                     <span>城市管理</span>
                 </a>
             </li>
-            <li class="nav-item {% if request.endpoint == 'admin_prediction_models' %}active{% endif %}">
-                <a class="nav-link" href="{{ url_for('admin_prediction_models') }}">
+            <li class="nav-item {% if request.endpoint == 'admin.admin_prediction_models' %}active{% endif %}">
+                <a class="nav-link" href="{{ url_for('admin.admin_prediction_models') }}">
                     <i class="fas fa-fw fa-chart-line"></i>
                     <span>预测模型</span>
                 </a>
@@ -164,22 +164,22 @@
             <div class="sidebar-heading">
                 系统管理
             </div>
-            <li class="nav-item {% if request.endpoint == 'admin_users' %}active{% endif %}">
-                <a class="nav-link" href="{{ url_for('admin_users') }}">
+            <li class="nav-item {% if request.endpoint == 'admin.admin_users' %}active{% endif %}">
+                <a class="nav-link" href="{{ url_for('admin.admin_users') }}">
                     <i class="fas fa-fw fa-users"></i>
                     <span>用户管理</span>
                 </a>
             </li>
 
-            <li class="nav-item {% if request.endpoint == 'admin_feedback' %}active{% endif %}">
-                <a class="nav-link" href="{{ url_for('admin_feedback') }}">
+            <li class="nav-item {% if request.endpoint == 'admin.admin_feedback' %}active{% endif %}">
+                <a class="nav-link" href="{{ url_for('admin.admin_feedback') }}">
                     <i class="fas fa-fw fa-comments"></i>
                     <span>用户反馈</span>
                 </a>
             </li>
 
-            <li class="nav-item {% if request.endpoint == 'admin_system' %}active{% endif %}">
-                <a class="nav-link" href="{{ url_for('admin_system') }}">
+            <li class="nav-item {% if request.endpoint == 'admin_ops.admin_system' %}active{% endif %}">
+                <a class="nav-link" href="{{ url_for('admin_ops.admin_system') }}">
                     <i class="fas fa-fw fa-cog"></i>
                     <span>系统设置</span>
                 </a>
@@ -210,12 +210,12 @@
                                 {% endif %}
                             </a>
                             <div class="dropdown-menu dropdown-menu-end shadow animated--grow-in" aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="{{ url_for('profile') }}">
+                                <a class="dropdown-item" href="{{ url_for('profile.profile') }}">
                                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                                     个人资料（回到前端）
                                 </a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="{{ url_for('admin_logout') }}">
+                                <a class="dropdown-item" href="{{ url_for('admin.admin_logout') }}">
                                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                                     退出登录
                                 </a>

@@ -175,24 +175,58 @@ flask run --host=0.0.0.0 --port=5000
 
 ## 项目结构
 ```
-├── app.py                 # 主应用文件
-├── config.py             # 配置文件
-├── requirements.txt      # Python依赖
-├── models/               # 数据模型
-│   ├── user_models.py   # 用户模型
-│   ├── weather_models.py # 天气模型
+├── app.py                 # 应用工厂与入口（create_app）
+├── extensions.py          # 共享扩展、全局状态与鉴权/日志装饰器
+├── config.py              # 环境变量配置读取
+├── requirements.txt       # Python依赖
+├── routes/                # Flask Blueprint 路由模块
+│   ├── auth.py            # 登录、注册、登出、登录态检查
+│   ├── weather.py         # 首页、实时/预报/雷达/地图天气与反馈
+│   ├── analysis.py        # 历史数据查询、预测视图、词云与趋势分析
+│   ├── profile.py         # 个人主页、收藏、活动记录与账号设置
+│   ├── admin.py           # 后台管理（数据/城市/用户/反馈/模型）
+│   └── admin_ops.py       # 后台运维（爬虫触发、系统设置、备份恢复、报告）
+├── models/                # 数据模型
+│   ├── user_models.py     # 用户模型
+│   ├── weather_models.py  # 天气模型
 │   └── ...
-├── spider/               # 数据爬虫
-│   ├── weather_spider.py # 天气数据爬取
-│   └── data_cleaner.py   # 数据清洗
-├── static/               # 静态资源
-│   ├── css/              # 样式文件
-│   ├── js/               # JavaScript
-│   └── images/           # 图片资源
-├── templates/            # HTML模板
-├── migrations/           # 数据库迁移
-├── logs/                 # 日志文件
-└── backups/              # 数据库备份
+├── spider/                # 数据爬虫与清洗
+│   ├── weather_spider.py  # 历史天气分段爬虫
+│   ├── fetch_reverse_crawling.js # 后半月接口 crypte 参数加密脚本
+│   └── data_cleaner.py    # 数据清洗与去重入库
+├── static/                # 静态资源
+│   ├── css/               # 样式文件
+│   ├── js/                # JavaScript
+│   └── images/            # 图片资源
+├── templates/             # HTML模板
+├── migrations/            # 数据库迁移
+├── logs/                  # 日志文件
+└── backups/               # 数据库备份
+```
+
+## 历史天气爬虫与反爬逆向说明
+
+`spider/weather_spider.py` 用于抓取 `lishi.tianqi.com` 自 2025 年 1 月 1 日起至当天的历史每日天气（最高温、最低温、天气状况、风向），整体分为**每个月前 10 天**与**当月剩余天数（约后 20 天）**两部分抓取后再合并入库：
+
+1. **每月前 10 天（`fetch_month_data_first`，无需逆向）**
+   - 直接请求静态页面 `GET https://lishi.tianqi.com/{city_pinyin}/{YYYYMM}.html`；
+   - 页面首屏 HTML 的 `<ul class="thrui">` 中直接渲染了该月前 10 天的每日数据，使用 `BeautifulSoup(..., 'lxml')` 解析 `<li>` 下的 `<div>` 列即可提取，不需要额外加密签名。
+
+2. **当月剩余天数（`fetch_month_data_remaining`，需要逆向反爬）**
+   - 目标站点不会在首屏 HTML 吐出 10 号之后的数据，前端点击展开其余日期时改为异步请求：`POST https://lishi.tianqi.com/monthdata/{city_pinyin}/{YYYYMM}.html`（带 `X-Requested-With: XMLHttpRequest` 请求头）；
+   - 该接口强制校验表单参数 **`crypte`**，同时配合动态 Cookie（`cityPy`、`cityPy_expire`、`Hm_lvt_*`）、随机请求头及代理池重试（响应中出现 `error.png` 视为触发反爬）。
+
+3. **加密参数逆向实现（`spider/fetch_reverse_crawling.js`）**
+   - 通过抓包与前端 JS 调试还原出签名函数 `encrypt(month, city)`：
+     1. 取当前时间戳格式化为 `YYYYMMDDHHmmss`；
+     2. 拼接明文字符串：`{city_pinyin}_{YYYYMMDDHHmmss}`；
+     3. 使用 `crypto-js` 进行 **AES-CBC + Pkcs7** 填充加密（密钥 `key = "5ha5Z7cZ3WNbD3rA"`，偏移量 `iv = "AYk98XaiBwCi0Dst"`），输出的 Base64 密文即为表单字段 `crypte`。
+   - Python 侧通过 `PyExecJS`（`execjs.compile(js_code).call('encrypt', date, city_pinyin)`）实时生成 `crypte` 发起 POST 请求；若返回的 JSON 被 `<p>...</p>` 包裹则截出其中 JSON 内容解析。
+   - **运行依赖提醒**：`fetch_reverse_crawling.js` 依赖 `crypto-js`，手动跑爬虫前需安装 Node.js 并在项目根目录执行 `npm install`（读取 `package.json`）。
+
+4. **合并与清洗入库**
+   - `save_history_data` 将前后两部分数据合并按日期排序写入 `historical_weather_v1` 表；
+   - `batch_crawl` 随后自动调用 `spider/data_cleaner.py` 的 `DataCleaner.execute_clean()`（日期规整、`-50℃~50℃` 温度区间校验、天气描述映射、按 `(city_code, date)` 去重），在事务内写入 `cleaned_weather` 表供分析与预测使用。
 
 
 ## 开发说明

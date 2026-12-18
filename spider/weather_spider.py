@@ -16,7 +16,7 @@ from models.historical_models import HistoricalWeather, db, NewHistoricalWeather
 from .data_cleaner import DataCleaner
 
 try:
-    from app import crawl_tasks
+    from extensions import crawl_tasks
 except ImportError:
     crawl_tasks = {}
 
